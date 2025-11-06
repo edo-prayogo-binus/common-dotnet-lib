@@ -1,0 +1,6 @@
+@common_dotnet_lib_HostAddress = http://localhost:5149
+
+GET {{common_dotnet_lib_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
