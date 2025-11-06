@@ -25,6 +25,7 @@ builder.Services.AddValidatorsFromAssemblyContaining<StartCountValidator>();
 
 2. Custom Response for Automatic Validation
 Add this to Program.cs:
+```
 builder.Services.Configure<ApiBehaviorOptions>(options =>
 {
     options.InvalidModelStateResponseFactory = context =>
@@ -49,10 +50,11 @@ builder.Services.Configure<ApiBehaviorOptions>(options =>
         return new BadRequestObjectResult(objResponse);
     };
 });
-
+```
 
 
 📁 Folder Structure
+```
 common-dotnet-lib/
 ├── src/
 │   └── common-dotnet-lib/
@@ -61,7 +63,7 @@ common-dotnet-lib/
 │       ├── Validators/
 │       │   └── StartCountValidator.cs
 │       └── common-dotnet-lib.csproj
-
+```
 
 
 
