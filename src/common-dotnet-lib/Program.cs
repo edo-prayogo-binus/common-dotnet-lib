@@ -39,7 +39,7 @@ builder.Services.Configure<ApiBehaviorOptions>(options =>
         {
             Status = new
             {
-                Code = StatusCodes.Status400BadRequest,
+                Code = StatusCodes.Status400BadRequest, 
                 Message = "Validation Failed"
             },
             Errors = JsonSerializer.Serialize(errors)
