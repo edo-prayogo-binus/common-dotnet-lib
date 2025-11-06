@@ -1,3 +1,4 @@
+using common_dotnet_lib.Models;
 using Microsoft.AspNetCore.Mvc;
 
 namespace common_dotnet_lib.Controllers;
@@ -19,9 +20,9 @@ public class WeatherForecastController : ControllerBase
     }
 
     [HttpGet(Name = "GetWeatherForecast")]
-    public IEnumerable<WeatherForecast> Get()
+    public IEnumerable<WeatherForecast> Get([FromQuery] StartCount parameters)
     {
-        return Enumerable.Range(1, 5).Select(index => new WeatherForecast
+        return Enumerable.Range(parameters.Start, parameters.Count).Select(index => new WeatherForecast
         {
             Date = DateOnly.FromDateTime(DateTime.Now.AddDays(index)),
             TemperatureC = Random.Shared.Next(-20, 55),
